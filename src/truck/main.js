@@ -1,0 +1,81 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createTruck, findWheels } from "./Truck"
+import { createCharger, createCable } from "./Charging"
+
+const app = document.querySelector('#app')
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x112233)
+scene.add(new THREE.AxesHelper(5))
+scene.add(new THREE.GridHelper(20, 20))
+
+const camera = new THREE.PerspectiveCamera(75, app.clientWidth / app.clientHeight, 0.1, 1000)
+camera.position.set(9, 6, 10)
+
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setSize(app.clientWidth, app.clientHeight)
+app.appendChild(renderer.domElement)
+
+const controls = new OrbitControls(camera, renderer.domElement)
+controls.target.set(0, 1, 0)
+controls.enableDamping = true
+controls.update()
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.8))
+const sun = new THREE.DirectionalLight(0xffffff, 2)
+sun.position.set(5, 10, 8)
+scene.add(sun)
+
+// Add truck model here.
+const truck = createTruck();
+
+const wheels = findWheels(truck);
+scene.add(truck)
+
+const charger = createCharger();
+scene.add(charger)
+
+
+
+truck.position.z = -6
+let previous
+
+
+
+window.addEventListener('resize', () => {
+    camera.aspect = app.clientWidth / app.clientHeight
+    camera.updateProjectionMatrix()
+    renderer.setSize(app.clientWidth, app.clientHeight)
+})
+
+renderer.setAnimationLoop((time) => {
+    const delta = previous === undefined
+        ? 0
+        : (time - previous) / 1000
+    previous = time
+
+    const before = truck.position.z
+    truck.position.z = Math.min(before + 2 * delta, 6);
+    const distance = truck.position.z - before
+
+    for (const wheel of wheels) {
+        wheel.rotateY(-distance / 0.55);
+    }
+
+    let cable
+    if (!cable && truck.position.z >= 6) {
+        const start = charger.getObjectByName('chargePort')
+            .getWorldPosition(new THREE.Vector3())
+
+        const end = truck.getObjectByName('chargePort')
+            .getWorldPosition(new THREE.Vector3())
+
+        cable = createCable(start, end)
+        scene.add(cable)
+    }
+
+    controls.update()
+    renderer.render(scene, camera)
+})
+
