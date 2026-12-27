@@ -36,10 +36,21 @@ scene.add(truck)
 const charger = createCharger();
 scene.add(charger)
 
-
+// 创建一个小球
+const flow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.065, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0x00e5c0 })
+)
+flow.visible = false;
+scene.add(flow)
 
 truck.position.z = -6
 let previous
+let cable
+let progress = 0
+
+
+
 
 
 
@@ -63,8 +74,9 @@ renderer.setAnimationLoop((time) => {
         wheel.rotateY(-distance / 0.55);
     }
 
-    let cable
+
     if (!cable && truck.position.z >= 6) {
+        flow.visible = true
         const start = charger.getObjectByName('chargePort')
             .getWorldPosition(new THREE.Vector3())
 
@@ -73,6 +85,12 @@ renderer.setAnimationLoop((time) => {
 
         cable = createCable(start, end)
         scene.add(cable)
+    }
+
+    if (cable) {
+        progress = (progress + delta * 0.5) % 1
+        const path = cable.geometry.parameters.path
+        path.getPointAt(progress, flow.position)
     }
 
     controls.update()
