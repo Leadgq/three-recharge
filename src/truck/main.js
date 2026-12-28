@@ -94,8 +94,6 @@ function setAnimationLoop() {
 
         // 设置卡车爬坡
         const getGroundY = handlerSurface()
-        // truck.position.y = getGroundY(truck.position.z)
-
         // 当前车的位置
         const z = truck.position.z;
         // 2是前轮的初始位置

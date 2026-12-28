@@ -14,8 +14,9 @@ function createBase() {
     return base
 }
 
-// 创建平台
+// 创建平台、停车处
 function createPlatform() {
+    const platformGroup = new THREE.Group()
     const platform = new THREE.Mesh(
         new THREE.BoxGeometry(10, 0.3, 10),
         new THREE.MeshStandardMaterial({
@@ -23,9 +24,23 @@ function createPlatform() {
             roughness: 0.8
         })
     )
+    // 停车处实线
+
+    const geometry = new THREE.BoxGeometry(0.06, 5, 1);
+    const material = new THREE.MeshStandardMaterial({
+        color: 0x8298aa,
+    });
+
+    const line = new THREE.Mesh(geometry, material)
+    [-4, 4].forEach(item => {
+        line.position.set(0, 0.5, item)
+        platformGroup.add(line)
+    })
+
     platform.position.set(0, -0.15, 5)
     platform.name = 'driveSurface'
-    return platform
+    platformGroup.add(platform)
+    return platformGroup
 }
 
 
@@ -39,7 +54,7 @@ function createLightTape() {
     return tape
 }
 
-// 创建跑道
+// 创建跑道（外面的道路）
 function createTrack() {
     const trackGroup = new THREE.Group()
     const track = new THREE.Mesh(
