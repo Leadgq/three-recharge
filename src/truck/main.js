@@ -27,9 +27,9 @@ const sun = new THREE.DirectionalLight(0xffffff, 2)
 sun.position.set(5, 10, 8)
 scene.add(sun)
 
-// Add truck model here.
+// 创建卡车
 const truck = createTruck();
-
+// 卡车的轮子
 const wheels = findWheels(truck);
 scene.add(truck)
 
@@ -88,9 +88,13 @@ renderer.setAnimationLoop((time) => {
     }
 
     if (cable) {
+        // 如果等于1 就回来
         progress = (progress + delta * 0.5) % 1
+        // 把线的路径拿出来
         const path = cable.geometry.parameters.path
-        path.getPointAt(progress, flow.position)
+        // path.getPointAt(progress, flow.position)
+        const point = path.getPointAt(progress);
+        flow.position.copy(point);
     }
 
     controls.update()
