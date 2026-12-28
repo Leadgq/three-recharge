@@ -64,11 +64,11 @@ function handlerSurface() {
     ground.updateMatrixWorld(true)
     // 检测
     const raycaster = new THREE.Raycaster()
-
+    // 在当前位置用射线检测，往下
     function getGroundY(z) {
         raycaster.set(
-            new THREE.Vector3(0, 10, z),
-            new THREE.Vector3(0, -1, 0)
+            new THREE.Vector3(0, 10, z),   // 最开始的位置
+            new THREE.Vector3(0, -1, 0)   // 光的方向
         )
         const hits = raycaster.intersectObjects(surfaces, false)
         return hits[0]?.point.y ?? 0
