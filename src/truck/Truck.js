@@ -158,7 +158,6 @@ export function createTruck() {
     //设置轮字
     setWheel(truck);
     truck.add(chassis, cab, cargo)
-
     const port = new THREE.Object3D()
     port.name = 'chargePort'
     port.position.set(1.15, 1.4, 0)
