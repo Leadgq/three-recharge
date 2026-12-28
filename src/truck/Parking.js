@@ -25,18 +25,17 @@ function createPlatform() {
         })
     )
     // 停车处实线
-
-    const geometry = new THREE.BoxGeometry(0.06, 5, 1);
+    const geometry = new THREE.BoxGeometry(0.06, 0.012, 8);
     const material = new THREE.MeshStandardMaterial({
         color: 0x8298aa,
     });
-
-    const line = new THREE.Mesh(geometry, material)
-    [-4, 4].forEach(item => {
-        line.position.set(0, 0.5, item)
+    const points = [-4, 4]
+    points.forEach(item => {
+        const line = new THREE.Mesh(geometry, material)
+        line.position.set(item, 0, 5.5)
         platformGroup.add(line)
     })
-
+    // 平台坐标
     platform.position.set(0, -0.15, 5)
     platform.name = 'driveSurface'
     platformGroup.add(platform)
@@ -64,7 +63,6 @@ function createTrack() {
             roughness: 0.9
         })
     )
-    trackGroup.add(new THREE.AxesHelper(20))
     // 跑道创建虚线
     const geometry = new THREE.BoxGeometry(0.06, 0.012, 1);
     const material = new THREE.MeshStandardMaterial({
