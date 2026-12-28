@@ -9,7 +9,7 @@ function createChassis() {
     chassis.position.y = 0.8;
     return chassis
 }
-
+// 创建玻璃
 function createGrille() {
     const geometry = new THREE.BoxGeometry(1.1, 0.07, 0.05);
     const material = new THREE.MeshStandardMaterial({
@@ -72,8 +72,6 @@ function createCab() {
     headLightLeft.position.x = -0.8;
 
     const grilles = createGrille();
-
-
 
     cab.add(glass, glassRight, glassLeft, headLightRight, headLightLeft, ...grilles)
     return cab
