@@ -21,7 +21,7 @@ app.appendChild(renderer.domElement)
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.target.set(0, 1, 0)
 controls.enableDamping = true
-controls.update()
+// controls.update()
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.8))
 const sun = new THREE.DirectionalLight(0xffffff, 2)
@@ -82,7 +82,7 @@ function setAnimationLoop() {
             : (time - previous) / 1000
         previous = time
         handlerCar(delta);
-        controls.update()
+        // controls.update()
         renderer.render(scene, camera)
     })
 }
@@ -165,6 +165,12 @@ function loadModel() {
 
 async function bootstrap() {
     setResize()
+    camera.position.copy(
+        car.localToWorld(new THREE.Vector3(0, 3, -6))
+    )
+    camera.lookAt(
+        car.localToWorld(new THREE.Vector3(0, 1, 6))
+    )
     const model = await loadModel();
     setWheels(model);
     setAnimationLoop()
