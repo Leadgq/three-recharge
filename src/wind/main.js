@@ -32,9 +32,9 @@ const windTurbineGroup = createWindTurbineGroup()
 scene.add(windTurbineGroup)
 
 const rotor = windTurbineGroup.getObjectByName('rotor')
-
+const head = windTurbineGroup.getObjectByName('head')
 // 风的方向
-const windDirection = new THREE.Vector3(1, 0, 0)
+const windDirection = new THREE.Vector3(0, 0, 1)
 const target = new THREE.Quaternion()
 
 // 轴的方向
@@ -47,24 +47,25 @@ window.addEventListener('resize', () => {
 })
 
 let previous;
+// 风速
+let windSpeed = 6
 renderer.setAnimationLoop((time) => {
 
     const delta = previous === undefined
         ? 0
         : (time - previous) / 1000
     previous = time
-
-    rotor.rotation.z += Math.PI * delta
-
-
-
-    const head = windTurbineGroup.getObjectByName('head')
-
+    rotor.rotation.z += windSpeed * 0.3 * delta
     const angle = Math.atan2(windDirection.x, windDirection.z)
+    // 四元数的平滑旋转 告诉目标旋转姿态
     target.setFromAxisAngle(up, angle)
+    // 旋转起来
     head.quaternion.rotateTowards(target, delta * Math.PI / 6)
-
-
     controls.update()
     renderer.render(scene, camera)
 })
+
+
+setTimeout(() => {
+    windDirection.set(1, 0, 0)
+}, 2000)

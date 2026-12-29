@@ -4,8 +4,21 @@ import { createHelp } from "../help/index"
 // 叶片
 function createBlade() {
     const bladeGroup = new THREE.Group()
+
+    const shape = new THREE.Shape()
+    shape.moveTo(-0.12, 0.15)
+    shape.lineTo(0.12, 0.15)
+    shape.lineTo(0.04, 2.55)
+    shape.lineTo(-0.04, 2.55)
+    shape.closePath()
+
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.08,
+        bevelEnabled: false
+    })
+
     const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.23, 2.4, 0.08),
+        geometry,
         new THREE.MeshStandardMaterial({ color: 0xe0e7ec })
     )
     mesh.name = 'blade'
