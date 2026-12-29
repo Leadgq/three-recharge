@@ -1,0 +1,80 @@
+import * as THREE from 'three'
+import { createHelp } from "../help/index"
+
+// 叶片
+function createBlade() {
+    const bladeGroup = new THREE.Group()
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.23, 2.4, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0xe0e7ec })
+    )
+    mesh.name = 'blade'
+    mesh.position.set(0, 1.35, 0)
+    bladeGroup.add(mesh)
+    return bladeGroup
+}
+
+
+//叶轮
+function createRotor() {
+    const rotorGroup = new THREE.Group()
+    // createHelp(rotorGroup)
+    const ball = new THREE.Mesh(
+        new THREE.SphereGeometry
+            (0.25,            // 球体半径
+                24,      // 球体分段数（经度），越大越横向平滑
+                16     // 球体分段数（纬度），越大越纵向过渡越平滑
+            ),
+        new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+    )
+    rotorGroup.add(ball)
+    rotorGroup.position.set(0, 0.275, 0.75)
+    // 创建3个叶片
+    for (let i = 0; i < 3; i++) {
+        const bladeGroup = createBlade()
+        bladeGroup.rotation.z = THREE.MathUtils.degToRad(120 * i);
+        rotorGroup.add(bladeGroup)
+    }
+
+    rotorGroup.name = 'rotor'
+    return rotorGroup
+}
+
+function createHeader() {
+    const headerGroup = new THREE.Group()
+    const rotorGroup = createRotor()
+    const meshWidth = 0.7, meshHeight = 0.55, meshDepth = 1.2
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(meshWidth, meshHeight, meshDepth),
+        new THREE.MeshBasicMaterial({ color: 0xdce5ec })
+    )
+    mesh.position.set(0, meshHeight / 2, 0)
+    headerGroup.add(mesh, rotorGroup)
+    headerGroup.position.set(0, 6, 0)
+    headerGroup.name = 'head'
+    return headerGroup
+}
+
+// 底部塔架
+function createWindTurbine() {
+    const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            0.24,       // 圆柱体半径1：圆柱体顶部的半径
+            0.45,       // 圆柱体半径2：圆柱体底部的半径
+            6,          // 圆柱体高度：圆柱体的高度
+            32),        // 圆柱体分段数：圆柱体的分段数
+        new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+    )
+    mesh.name = 'windTurbine'
+    mesh.position.set(0, 3, 0)
+    return mesh
+}
+
+
+export function createWindTurbineGroup() {
+    const windTurbineGroup = new THREE.Group()
+    const headerGroup = createHeader()
+    const windTurbine = createWindTurbine()
+    windTurbineGroup.add(windTurbine, headerGroup)
+    return windTurbineGroup
+}

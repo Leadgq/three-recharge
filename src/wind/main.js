@@ -1,10 +1,13 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createWindTurbineGroup } from './WindTurbine.js'
+
+
 
 const app = document.querySelector('#app')
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x112233)
-scene.add(new THREE.AxesHelper(5))
+// scene.add(new THREE.AxesHelper(20))
 scene.add(new THREE.GridHelper(30, 30))
 
 const camera = new THREE.PerspectiveCamera(75, app.clientWidth / app.clientHeight, 0.1, 1000)
@@ -25,6 +28,17 @@ sun.position.set(5, 10, 8)
 scene.add(sun)
 
 // Add wind turbine model here.
+const windTurbineGroup = createWindTurbineGroup()
+scene.add(windTurbineGroup)
+
+const rotor = windTurbineGroup.getObjectByName('rotor')
+
+// 风的方向
+const windDirection = new THREE.Vector3(1, 0, 0)
+const target = new THREE.Quaternion()
+
+// 轴的方向
+const up = new THREE.Vector3(0, 1, 0)
 
 window.addEventListener('resize', () => {
     camera.aspect = app.clientWidth / app.clientHeight
@@ -32,7 +46,25 @@ window.addEventListener('resize', () => {
     renderer.setSize(app.clientWidth, app.clientHeight)
 })
 
-renderer.setAnimationLoop(() => {
+let previous;
+renderer.setAnimationLoop((time) => {
+
+    const delta = previous === undefined
+        ? 0
+        : (time - previous) / 1000
+    previous = time
+
+    rotor.rotation.z += Math.PI * delta
+
+
+
+    const head = windTurbineGroup.getObjectByName('head')
+
+    const angle = Math.atan2(windDirection.x, windDirection.z)
+    target.setFromAxisAngle(up, angle)
+    head.quaternion.rotateTowards(target, delta * Math.PI / 6)
+
+
     controls.update()
     renderer.render(scene, camera)
 })
