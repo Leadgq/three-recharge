@@ -15,7 +15,10 @@ function createBlade() {
 
     const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: 0.08,
-        bevelEnabled: false
+        bevelEnabled: true,
+        bevelThickness: 0.008,
+        bevelSize: 0.008,
+        bevelSegments: 3
     })
 
     const mesh = new THREE.Mesh(
