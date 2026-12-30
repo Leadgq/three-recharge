@@ -2,12 +2,9 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createWindTurbineGroup } from './WindTurbine.js'
 
-
-
 const app = document.querySelector('#app')
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x112233)
-// scene.add(new THREE.AxesHelper(20))
 scene.add(new THREE.GridHelper(30, 30))
 
 const camera = new THREE.PerspectiveCamera(75, app.clientWidth / app.clientHeight, 0.1, 1000)
@@ -27,12 +24,13 @@ const sun = new THREE.DirectionalLight(0xffffff, 2)
 sun.position.set(5, 10, 8)
 scene.add(sun)
 
-// Add wind turbine model here.
-const windTurbineGroup = createWindTurbineGroup()
-scene.add(windTurbineGroup)
-
-const rotor = windTurbineGroup.getObjectByName('rotor')
-const head = windTurbineGroup.getObjectByName('head')
+const units = [];
+for (let i = 0; i < 3; i++) {
+    const unit = createWindTurbineGroup()
+    unit.position.x = (i - 1) * 8;
+    scene.add(unit)
+    units.push(unit)
+}
 // 风的方向
 const windDirection = new THREE.Vector3(0, 0, 1)
 const target = new THREE.Quaternion()
@@ -50,17 +48,22 @@ let previous;
 // 风速
 let windSpeed = 6
 renderer.setAnimationLoop((time) => {
-
     const delta = previous === undefined
         ? 0
         : (time - previous) / 1000
     previous = time
-    rotor.rotation.z += windSpeed * 0.3 * delta
+    // 计算风轮的旋转角度
     const angle = Math.atan2(windDirection.x, windDirection.z)
     // 四元数的平滑旋转 告诉目标旋转姿态
     target.setFromAxisAngle(up, angle)
-    // 旋转起来
-    head.quaternion.rotateTowards(target, delta * Math.PI / 6)
+    for (const unit of units) {
+        // 这个是旋转轴也就是风轮的轴
+        const rotor = unit.getObjectByName('rotor')
+        // 这个是风轮的头部
+        const head = unit.getObjectByName('head')
+        rotor.rotation.z += windSpeed * 0.3 * delta
+        head.quaternion.rotateTowards(target, delta * Math.PI / 6)
+    }
     controls.update()
     renderer.render(scene, camera)
 })
