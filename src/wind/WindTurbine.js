@@ -70,7 +70,7 @@ function createHeader() {
     )
     mesh.position.set(0, meshHeight / 2, 0)
     headerGroup.add(mesh, rotorGroup)
-    headerGroup.position.set(0, 6, 0)
+    headerGroup.position.set(0, 6.2, 0)
     headerGroup.name = 'head'
     return headerGroup
 }
@@ -90,15 +90,32 @@ function createWindTurbine() {
         })
     )
     mesh.name = 'windTurbine'
-    mesh.position.set(0, 3, 0)
+    mesh.position.set(0, 3.2, 0)
     return mesh
 }
 
+// 底座
+function createPedestal() {
+    const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.85, 0.2, 32),
+        new THREE.MeshStandardMaterial({
+            color: 0xdce5ec,
+            metalness: 0.1,
+            roughness: 0.55
+        })
+    )
+    mesh.name = 'pedestal'
+    mesh.position.set(0, 0.1, 0)
+    return mesh
+}
 
 export function createWindTurbineGroup() {
     const windTurbineGroup = new THREE.Group()
     const headerGroup = createHeader()
     const windTurbine = createWindTurbine()
-    windTurbineGroup.add(windTurbine, headerGroup)
+    const pedestal = createPedestal()
+    windTurbineGroup.add(windTurbine, headerGroup, pedestal)
     return windTurbineGroup
 }
+
+// 记住公式: 物体中心坐标y = 物体高度 /2 + 底部所在高度
