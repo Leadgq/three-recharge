@@ -22,7 +22,6 @@ function createBlade() {
         new THREE.MeshStandardMaterial({ color: 0xe0e7ec })
     )
     mesh.name = 'blade'
-    mesh.position.set(0, 1.35, 0)
     bladeGroup.add(mesh)
     return bladeGroup
 }
@@ -38,7 +37,11 @@ function createRotor() {
                 24,      // 球体分段数（经度），越大越横向平滑
                 16     // 球体分段数（纬度），越大越纵向过渡越平滑
             ),
-        new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+        new THREE.MeshStandardMaterial({
+            color: 0xdce5ec,
+            metalness: 0.1,
+            roughness: 0.55
+        })
     )
     rotorGroup.add(ball)
     rotorGroup.position.set(0, 0.275, 0.75)
@@ -59,7 +62,11 @@ function createHeader() {
     const meshWidth = 0.7, meshHeight = 0.55, meshDepth = 1.2
     const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(meshWidth, meshHeight, meshDepth),
-        new THREE.MeshBasicMaterial({ color: 0xdce5ec })
+        new THREE.MeshStandardMaterial({
+            color: 0xdce5ec,
+            metalness: 0.1,
+            roughness: 0.55
+        })
     )
     mesh.position.set(0, meshHeight / 2, 0)
     headerGroup.add(mesh, rotorGroup)
@@ -76,7 +83,11 @@ function createWindTurbine() {
             0.45,       // 圆柱体半径2：圆柱体底部的半径
             6,          // 圆柱体高度：圆柱体的高度
             32),        // 圆柱体分段数：圆柱体的分段数
-        new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+        new THREE.MeshStandardMaterial({
+            color: 0xdce5ec,
+            metalness: 0.1,
+            roughness: 0.55
+        })
     )
     mesh.name = 'windTurbine'
     mesh.position.set(0, 3, 0)
