@@ -64,8 +64,8 @@ function createHeader() {
         new THREE.BoxGeometry(meshWidth, meshHeight, meshDepth),
         new THREE.MeshStandardMaterial({
             color: 0xdce5ec,
-            metalness: 0.1,
-            roughness: 0.55
+            metalness: 0.1,  // 金属度: 越大越像金属
+            roughness: 0.55 // 粗糙度: 越大越粗糙
         })
     )
     mesh.position.set(0, meshHeight / 2, 0)
@@ -115,6 +115,10 @@ export function createWindTurbineGroup() {
     const windTurbine = createWindTurbine()
     const pedestal = createPedestal()
     windTurbineGroup.add(windTurbine, headerGroup, pedestal)
+    // 统一给所有部件开启投影，避免逐个 mesh 手动设置遗漏
+    windTurbineGroup.traverse((obj) => {
+        if (obj.isMesh) obj.castShadow = true
+    })
     return windTurbineGroup
 }
 
