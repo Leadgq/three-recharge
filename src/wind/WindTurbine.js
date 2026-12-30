@@ -19,7 +19,11 @@ function createBlade() {
 
     const mesh = new THREE.Mesh(
         geometry,
-        new THREE.MeshStandardMaterial({ color: 0xe0e7ec })
+        new THREE.MeshStandardMaterial({
+            color: 0xaebac6,
+            metalness: 0.95,
+            roughness: 0.18
+        })
     )
     mesh.name = 'blade'
     bladeGroup.add(mesh)
@@ -38,9 +42,9 @@ function createRotor() {
                 16     // 球体分段数（纬度），越大越纵向过渡越平滑
             ),
         new THREE.MeshStandardMaterial({
-            color: 0xdce5ec,
-            metalness: 0.1,
-            roughness: 0.55
+            color: 0xaebac6,
+            metalness: 0.95,
+            roughness: 0.18
         })
     )
     rotorGroup.add(ball)
@@ -63,9 +67,9 @@ function createHeader() {
     const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(meshWidth, meshHeight, meshDepth),
         new THREE.MeshStandardMaterial({
-            color: 0xdce5ec,
-            metalness: 0.1,  // 金属度: 越大越像金属
-            roughness: 0.55 // 粗糙度: 越大越粗糙
+            color: 0xaebac6,
+            metalness: 0.95,  // 金属度: 越大越像金属
+            roughness: 0.18 // 粗糙度: 越大越粗糙
         })
     )
     mesh.position.set(0, meshHeight / 2, 0)
@@ -84,9 +88,9 @@ function createWindTurbine() {
             6,          // 圆柱体高度：圆柱体的高度
             32),        // 圆柱体分段数：圆柱体的分段数
         new THREE.MeshStandardMaterial({
-            color: 0xdce5ec,
-            metalness: 0.1,
-            roughness: 0.55
+            color: 0xaebac6,
+            metalness: 0.95,
+            roughness: 0.18
         })
     )
     mesh.name = 'windTurbine'
@@ -99,9 +103,9 @@ function createPedestal() {
     const mesh = new THREE.Mesh(
         new THREE.CylinderGeometry(0.65, 0.85, 0.2, 32),
         new THREE.MeshStandardMaterial({
-            color: 0xdce5ec,
-            metalness: 0.1,
-            roughness: 0.55
+            color: 0xaebac6,
+            metalness: 0.95,
+            roughness: 0.18
         })
     )
     mesh.name = 'pedestal'

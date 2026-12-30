@@ -1,6 +1,10 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createWindTurbineGroup } from './WindTurbine.js'
+// 添加环境
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
+
+
 
 const app = document.querySelector('#app')
 const scene = new THREE.Scene()
@@ -14,6 +18,18 @@ const renderer = new THREE.WebGLRenderer({ antialias: true })
 renderer.shadowMap.enabled = true   // 阴影总开关，关掉则所有阴影失效
 renderer.setSize(app.clientWidth, app.clientHeight)
 app.appendChild(renderer.domElement)
+
+const pmremGenerator = new THREE.PMREMGenerator(renderer)
+const roomEnvironment = new RoomEnvironment()
+const envMap = pmremGenerator.fromScene(roomEnvironment);
+
+scene.environment = envMap.texture;
+scene.environmentIntensity = 1;
+
+roomEnvironment.dispose()
+pmremGenerator.dispose()
+
+
 
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.target.set(0, 3, 0)
