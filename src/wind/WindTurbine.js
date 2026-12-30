@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { createHelp } from "../help/index"
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 // 叶片
 function createBlade() {
@@ -65,7 +66,7 @@ function createHeader() {
     const rotorGroup = createRotor()
     const meshWidth = 0.7, meshHeight = 0.55, meshDepth = 1.2
     const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(meshWidth, meshHeight, meshDepth),
+        new RoundedBoxGeometry(meshWidth, meshHeight, meshDepth, 4, 0.06),
         new THREE.MeshStandardMaterial({
             color: 0xaebac6,
             metalness: 0.95,  // 金属度: 越大越像金属
