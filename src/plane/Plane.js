@@ -2,6 +2,36 @@ import { Group } from 'three'
 import * as THREE from 'three'
 import { createHelp } from "../help"
 
+
+function createHorizontalTail() {
+    const tailGroup = new THREE.Group()
+    const shape = new THREE.Shape();
+    shape.moveTo(0.35, -0.4);
+    shape.lineTo(1.35, 0.25)
+    shape.lineTo(1.35, 0.52)
+    shape.lineTo(0.35, 0.45)
+    shape.closePath()
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.08,
+        bevelEnabled: false
+    })
+    const material = new THREE.MeshStandardMaterial({
+        color: 0xe7edf3,
+        metalness: 0.15,
+        roughness: 0.35
+    })
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.rotateX(-Math.PI / 2)
+    mesh.position.set(0, 1.35, -2.35)
+    // 镜像翻转
+    const tailLeft = mesh.clone()
+    tailLeft.scale.x = -1
+    tailGroup.add(mesh, tailLeft)
+    return tailGroup
+}
+
+
+
 // 垂直尾翼
 function createVerticalTali() {
     const shape = new THREE.Shape();
@@ -82,6 +112,7 @@ export function createPlane() {
     const fuselage = createFuselage()
     const wing = createWing()
     const verticalTali = createVerticalTali();
-    planeGroup.add(wing, verticalTali, fuselage)
+    const horizontalTail = createHorizontalTail();
+    planeGroup.add(wing, verticalTali, horizontalTail, fuselage)
     return planeGroup
 }
